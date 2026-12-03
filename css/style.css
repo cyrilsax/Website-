@@ -345,7 +345,7 @@ section { position: relative; }
 .masonry__item { break-inside: avoid; margin: 0 0 12px; border-radius: var(--radius); cursor: zoom-in; }
 .masonry__item img { height: auto; transition: transform .8s var(--ease), filter .4s; filter: saturate(.9); }
 .masonry__item:hover img { transform: scale(1.04); filter: saturate(1.05); }
-.hero__photo img { object-position: 50% 45%; }
+.hero__photo img { object-position: 56% 30%; }
 
 /* ---------- Déroulé ---------- */
 .steps {
