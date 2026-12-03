@@ -145,8 +145,8 @@ const EN = {
   "js.error": "Sending failed. Please email me directly at",
   "js.menuOpen": "Open menu",
   "js.switch": "Passer en français",
-  "meta.title": "Cyril Morin — Live saxophonist · Weddings & DJ + Sax",
-  "meta.desc": "Cyril Morin, conservatory-trained saxophonist. Live sax for weddings, private parties, brand events and DJ sets. House, pop & jazz. Paris · Marseille.",
+  "meta.title": "Cyril Morin — Wedding saxophonist & DJ + Sax · Paris, Marseille",
+  "meta.desc": "Live saxophonist for luxury weddings, private parties, corporate events and DJ + Sax. Conservatory-trained. Paris, Marseille, Provence & all of France. Free quote.",
 };
 
 /* Textes FR utilisés par le script (le reste est lu dans la page) */
