@@ -142,7 +142,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 500; color: v
 }
 .hero__photo {
   position: absolute; z-index: -2;
-  inset: 0 26% 0 26%;
+  inset: 0 18% 0 18%;
   background:
     radial-gradient(60% 60% at 50% 40%, rgba(212,168,90,.25), transparent 70%),
     var(--bg);
