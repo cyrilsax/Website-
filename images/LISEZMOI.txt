@@ -1,0 +1,12 @@
+Photos utilisées par le site (versions allégées pour le web, issues du press kit) :
+
+hero.jpg              Photo d'accueil (Make Media — Charlie Hubert)
+about-enfance.jpg     « Les débuts » — concert en maison de retraite
+about-scene.jpg       « Aujourd'hui » — sur scène, noir et blanc
+service-mariage.jpg   Prestation Mariages haut de gamme
+service-dj-sax.jpg    Prestation DJ + Saxophone (Mars'Eyes)
+service-prive.jpg     Prestation Soirées privées & entreprises
+galerie-1.jpg … galerie-4.jpg   Galerie « Sur scène » (1 et 3 verticales, 2 et 4 horizontales)
+
+Pour remplacer une photo : garde le même nom de fichier.
+Conseil : 1600-2000 px de large maximum, environ 300-500 Ko.

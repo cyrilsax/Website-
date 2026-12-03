@@ -1,0 +1,8 @@
+# Originaux lourds (photos HD, press kit source) : gardés en local uniquement
+sources/
+
+# Réglages locaux de Claude Code
+.claude/
+
+# Fichiers système macOS
+.DS_Store
