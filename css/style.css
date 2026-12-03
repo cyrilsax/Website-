@@ -111,16 +111,6 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 500; color: v
   overflow: hidden;
   isolation: isolate;
 }
-.hero__grid {
-  position: absolute; inset: 0; z-index: -1;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
-  opacity: .5;
-}
 .hero__photo {
   position: absolute; z-index: -2;
   inset: 0 18% 0 18%;
