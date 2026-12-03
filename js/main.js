@@ -1,16 +1,16 @@
 /* =========================================================
-   CONFIGURATION DU FORMULAIRE
+   ENVOI DES DEMANDES DE DEVIS
    ---------------------------------------------------------
-   1. Va sur https://web3forms.com, saisis ton adresse email
-      et récupère ta clé d'accès gratuite (« Access Key »).
-   2. Colle-la ci-dessous dans WEB3FORMS_KEY.
-   → Chaque demande t'arrivera alors directement par email.
+   Les demandes partent par FormSubmit (formsubmit.co, gratuit,
+   sans compte) et arrivent par email à DEVIS_EMAIL.
 
-   Tant que la clé est vide, le bouton ouvre la messagerie
-   du visiteur avec un email pré-rempli vers CONTACT_EMAIL.
+   ⚠️ Activation unique : à la toute première demande envoyée
+   depuis le site en ligne, FormSubmit envoie un email
+   « Confirm your email » à cette adresse. Clique sur le lien :
+   ensuite, chaque devis arrive directement dans ta boîte.
    ========================================================= */
-const WEB3FORMS_KEY = "";                  // ex : "a1b2c3d4-...."
-const CONTACT_EMAIL = "cyril.morin.sax@gmail.com"; // ton adresse de réception
+const DEVIS_EMAIL = "cyril.morin.sax@gmail.com";
+const ENDPOINT = `https://formsubmit.co/ajax/${DEVIS_EMAIL}`;
 
 document.documentElement.classList.add("js");
 
@@ -22,18 +22,17 @@ const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 40);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+const closeMenu = () => {
+  nav.classList.remove("is-menu");
+  burger.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+};
 burger.addEventListener("click", () => {
   const open = nav.classList.toggle("is-menu");
   burger.setAttribute("aria-expanded", open);
   document.body.style.overflow = open ? "hidden" : "";
 });
-document.querySelectorAll("#navLinks a").forEach((a) =>
-  a.addEventListener("click", () => {
-    nav.classList.remove("is-menu");
-    burger.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
-  })
-);
+document.querySelectorAll("#navLinks a").forEach((a) => a.addEventListener("click", closeMenu));
 
 /* ---------- Accordéon des prestations ---------- */
 document.querySelectorAll(".service__head").forEach((head) => {
@@ -60,7 +59,7 @@ const io = new IntersectionObserver(
         io.unobserve(e.target);
       }
     }),
-  { threshold: 0.15 }
+  { threshold: 0.12 }
 );
 document.querySelectorAll(".reveal").forEach((el, i) => {
   el.style.transitionDelay = `${(i % 4) * 80}ms`;
@@ -71,8 +70,8 @@ document.querySelectorAll(".reveal").forEach((el, i) => {
 const lightbox = document.getElementById("lightbox");
 const lbImg = lightbox.querySelector("img");
 document.getElementById("bento").addEventListener("click", (e) => {
-  const img = e.target.closest(".bento__item")?.querySelector("img");
-  if (!img) return; // pas encore de photo
+  const img = e.target.closest(".masonry__item")?.querySelector("img");
+  if (!img) return;
   lbImg.src = img.src;
   lbImg.alt = img.alt;
   lightbox.classList.add("is-open");
@@ -83,18 +82,22 @@ const closeLb = () => {
   lightbox.setAttribute("aria-hidden", "true");
 };
 lightbox.addEventListener("click", (e) => { if (e.target !== lbImg) closeLb(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  closeLb();
+  closeMenu();
+});
 
-/* ---------- Formulaire de contact ---------- */
+/* ---------- Formulaire de devis ---------- */
 const form = document.getElementById("contactForm");
 const statusEl = document.getElementById("formStatus");
 const submitBtn = document.getElementById("submitBtn");
+const success = document.getElementById("formSuccess");
 
-// Pas de date passée
-form.date.min = new Date().toISOString().split("T")[0];
+form.date.min = new Date().toISOString().split("T")[0]; // pas de date passée
 
-const setStatus = (msg, type) => {
-  statusEl.textContent = msg;
+const setStatus = (html, type) => {
+  statusEl.innerHTML = html;
   statusEl.className = "form__status " + (type || "");
 };
 
@@ -107,62 +110,85 @@ const validate = () => {
   });
   return ok;
 };
-form.addEventListener("input", (e) => e.target.classList.remove("is-invalid"));
+form.addEventListener("input", (e) => {
+  e.target.classList.remove("is-invalid");
+  if (statusEl.classList.contains("err")) setStatus("");
+});
 
-const LABELS = {
-  nom: "Nom", email: "Email", telephone: "Téléphone", date: "Date",
-  type_evenement: "Type d'événement", lieu: "Lieu", formule: "Formule",
-  invites: "Nombre d'invités", message: "Message",
-};
+const checked = (name) =>
+  [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value).join(", ") || "—";
+
+const frDate = (iso) => (iso ? iso.split("-").reverse().join("/") : "—");
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (form.botcheck.checked) return; // robot
+  if (form._honey.value) return; // robot
   if (!validate()) {
-    setStatus("Merci de compléter les champs obligatoires (*).", "err");
+    setStatus(I18N.t("js.required"), "err");
     form.querySelector(".is-invalid")?.focus();
     return;
   }
 
-  const data = Object.fromEntries(new FormData(form));
-  delete data.botcheck;
+  const v = (n) => form[n].value.trim() || "—";
 
-  // --- Sans clé Web3Forms : email pré-rempli ---
-  if (!WEB3FORMS_KEY) {
-    const body = Object.entries(LABELS)
-      .map(([k, label]) => `${label} : ${data[k] || "-"}`)
-      .join("\n");
-    window.location.href =
-      `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`;
-    setStatus("Votre messagerie s'ouvre avec la demande pré-remplie.", "ok");
-    return;
-  }
+  // Email reçu par Cyril : toujours en français, quelle que soit la langue du visiteur
+  const payload = {
+    _subject: `Demande de devis — ${v("type")} — ${frDate(form.date.value)} — ${v("nom")}`,
+    _replyto: form.email.value.trim(),
+    _template: "table",
+    _captcha: "false",
+    "Nom": v("nom"),
+    "Email": v("email"),
+    "Téléphone": v("telephone"),
+    "Type d'événement": v("type"),
+    "Date": frDate(form.date.value),
+    "Heure de début": v("heure"),
+    "Lieu": v("lieu"),
+    "Nombre d'invités": v("invites"),
+    "Cadre": v("cadre"),
+    "Formule": checked("formule"),
+    "Moments à animer": checked("moments"),
+    "Ambiance souhaitée": checked("ambiance"),
+    "Durée souhaitée": v("duree"),
+    "Budget": v("budget"),
+    "Détails de l'événement": v("details"),
+    "Langue du visiteur": I18N.lang === "en" ? "Anglais" : "Français",
+  };
 
-  // --- Avec Web3Forms : envoi direct par email ---
+  const label = submitBtn.innerHTML;
   submitBtn.disabled = true;
-  submitBtn.textContent = "Envoi en cours…";
+  submitBtn.textContent = I18N.t("js.sending");
   setStatus("");
+
   try {
-    const res = await fetch("https://api.web3forms.com/submit", {
+    const res = await fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_KEY,
-        from_name: "Site Saxophone",
-        replyto: data.email,
-        ...data,
-      }),
+      body: JSON.stringify(payload),
     });
-    const json = await res.json();
-    if (!json.success) throw new Error(json.message);
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || String(json.success) !== "true") throw new Error(json.message || res.status);
+
     form.reset();
-    setStatus("Merci ! Votre demande est bien envoyée, je vous réponds très vite.", "ok");
+    form.hidden = true;
+    success.hidden = false;
+    success.focus();
   } catch (err) {
-    setStatus(`Oups, l'envoi a échoué. Écrivez-moi directement à ${CONTACT_EMAIL}.`, "err");
+    console.warn("Envoi du devis impossible :", err);
+    setStatus(
+      `${I18N.t("js.error")} <a href="mailto:${DEVIS_EMAIL}">${DEVIS_EMAIL}</a>`,
+      "err"
+    );
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = "Envoyer ma demande";
+    submitBtn.innerHTML = label;
   }
+});
+
+document.getElementById("newRequest").addEventListener("click", () => {
+  success.hidden = true;
+  form.hidden = false;
+  form.querySelector("input:not(.hp)").focus();
 });
 
 /* ---------- Divers ---------- */

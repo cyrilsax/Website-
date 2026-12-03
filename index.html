@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cyril Morin — Saxophoniste live · Mariages & DJ + Sax</title>
   <meta name="description" content="Cyril Morin, saxophoniste formé au conservatoire. Saxophone live pour mariages, soirées privées, événements de marque et DJ sets. House, pop & jazz. Paris · Marseille." />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,14 +17,20 @@
 
   <!-- ============ NAVIGATION ============ -->
   <header class="nav" id="nav">
-    <a href="#top" class="nav__logo">CYRIL MORIN<span>.SAX</span></a>
+    <a href="#top" class="nav__logo" aria-label="Cyril Morin Sax — accueil">
+      <img src="images/logo.png" alt="" width="40" height="40" />
+      <span>CYRIL MORIN<b>.SAX</b></span>
+    </a>
     <nav class="nav__links" id="navLinks">
-      <a href="#histoire">Mon histoire</a>
-      <a href="#prestations">Prestations</a>
-      <a href="#references">Références</a>
-      <a href="#galerie">Galerie</a>
-      <a href="#contact" class="btn btn--small">Demander un devis</a>
+      <a href="#histoire" data-i18n="nav.story">Mon histoire</a>
+      <a href="#prestations" data-i18n="nav.services">Prestations</a>
+      <a href="#references" data-i18n="nav.refs">Références</a>
+      <a href="#galerie" data-i18n="nav.gallery">Galerie</a>
+      <a href="#contact" class="btn btn--small" data-i18n="nav.quote">Demander un devis</a>
     </nav>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch to English">
+      <span class="lang__opt" data-lang="fr">FR</span><span class="lang__opt" data-lang="en">EN</span>
+    </button>
     <button class="nav__burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
       <span></span><span></span>
     </button>
@@ -33,34 +41,33 @@
     <!-- ============ HERO ============ -->
     <section class="hero">
       <figure class="media hero__photo" data-label="images/hero.jpg">
-        <img src="images/hero.jpg" alt="Cyril Morin au saxophone sur scène, sous une lumière rose" width="1066" height="1600" fetchpriority="high" onerror="this.remove()" />
+        <img src="images/hero.jpg" alt="Cyril Morin au saxophone sur scène, devant un rideau rouge" width="360" height="540" fetchpriority="high" onerror="this.remove()" />
       </figure>
 
       <div class="hero__content">
         <p class="hero__intro reveal">
           <span class="dot"></span>
-          Saxophoniste formé au conservatoire. Mariages, soirées privées, événements de marque et DJ sets.
+          <span data-i18n="hero.intro">Saxophoniste formé au conservatoire. Mariages, soirées privées, événements de marque et DJ sets.</span>
         </p>
         <h1 class="hero__title">
           <span class="hero__first reveal">CYRIL</span>
           <span class="hero__last reveal">MORIN</span>
         </h1>
         <div class="hero__bottom reveal">
-          <p class="hero__subtitle"><em>Saxophone live</em> · House · Pop · Jazz</p>
-          <a href="#contact" class="btn">Réserver une date</a>
+          <p class="hero__subtitle" data-i18n="hero.subtitle"><em>Saxophone live</em> · House · Pop · Jazz</p>
+          <a href="#contact" class="btn" data-i18n="hero.cta">Réserver une date</a>
         </div>
       </div>
 
-      <p class="credit hero__credit">Photo · Make Media — Charlie Hubert</p>
-      <a href="#histoire" class="hero__scroll" aria-label="Descendre">Découvrir ↓</a>
+      <a href="#histoire" class="hero__scroll" data-i18n="hero.scroll">Découvrir ↓</a>
     </section>
 
     <!-- ============ FAITS (issus du press kit) ============ -->
-    <section class="stats" aria-label="En bref">
-      <div class="stat reveal"><strong>10+ ans</strong><span>de conservatoire</span></div>
-      <div class="stat reveal"><strong>CEM</strong><span>Certificat d'Études Musicales</span></div>
-      <div class="stat reveal"><strong>House · Pop · Jazz</strong><span>mon univers musical</span></div>
-      <div class="stat reveal"><strong>Paris · Marseille</strong><span>et partout ailleurs sur demande</span></div>
+    <section class="stats">
+      <div class="stat reveal"><strong data-i18n="stats.1a">10+ ans</strong><span data-i18n="stats.1b">de conservatoire</span></div>
+      <div class="stat reveal"><strong>CEM</strong><span data-i18n="stats.2b">Certificat d'Études Musicales</span></div>
+      <div class="stat reveal"><strong>House · Pop · Jazz</strong><span data-i18n="stats.3b">mon univers musical</span></div>
+      <div class="stat reveal"><strong>Paris · Marseille</strong><span data-i18n="stats.4b">et partout ailleurs sur demande</span></div>
     </section>
 
     <!-- ============ MON HISTOIRE ============ -->
@@ -68,35 +75,38 @@
       <div class="about__photos">
         <figure class="about__fig about__fig--then reveal">
           <div class="media"><img src="images/about-enfance.jpg" alt="Cyril enfant jouant du saxophone devant un pupitre, lors d'un concert en maison de retraite" width="470" height="800" loading="lazy" onerror="this.remove()" /></div>
-          <figcaption><span>Les débuts</span> Mes premiers concerts, en maison de retraite.</figcaption>
+          <figcaption data-i18n="about.then"><span>Les débuts</span> Mes premiers concerts, en maison de retraite.</figcaption>
         </figure>
         <figure class="about__fig about__fig--now reveal">
           <div class="media"><img src="images/about-scene.jpg" alt="Cyril Morin au saxophone sur scène, en noir et blanc" width="683" height="1024" loading="lazy" onerror="this.remove()" /></div>
-          <figcaption><span>Aujourd'hui</span> Sur scène, en club comme en réception.</figcaption>
+          <figcaption data-i18n="about.now"><span>Aujourd'hui</span> Sur scène, en club comme en réception.</figcaption>
         </figure>
       </div>
 
       <div class="about__text">
-        <p class="eyebrow">Mon histoire</p>
-        <h2>Le saxophone, <em>depuis l'enfance</em>.</h2>
-        <p class="about__lead">Formé au conservatoire, j'y ai obtenu mon Certificat d'Études Musicales après plus de dix ans d'apprentissage.</p>
-        <p>Aujourd'hui, je conçois des ambiances adaptées à chaque événement, toujours à l'écoute de vos envies. Mon style mêle house, pop et jazz pour créer des atmosphères élégantes, festives et personnalisées.</p>
-        <a href="assets/press-kit-cyril-morin-2026.pdf" class="link-arrow" download>Télécharger mon press kit (PDF) →</a>
+        <p class="eyebrow" data-i18n="about.eyebrow">Mon histoire</p>
+        <h2 data-i18n="about.title">Le saxophone, <em>depuis l'enfance</em>.</h2>
+        <p class="about__lead" data-i18n="about.lead">Formé au conservatoire, j'y ai obtenu mon Certificat d'Études Musicales après plus de dix ans d'apprentissage.</p>
+        <p data-i18n="about.body">Aujourd'hui, je conçois des ambiances adaptées à chaque événement, toujours à l'écoute de vos envies. Mon style mêle house, pop et jazz pour créer des atmosphères élégantes, festives et personnalisées.</p>
+        <div class="about__links">
+          <a href="assets/press-kit-cyril-morin-2026.pdf" class="link-arrow" download data-i18n="about.presskit">Télécharger mon press kit (PDF) <i>→</i></a>
+          <a href="https://www.youtube.com/@cyrilmorinsax" class="link-arrow" target="_blank" rel="noopener" data-i18n="about.youtube">Voir mes vidéos sur YouTube <i>→</i></a>
+        </div>
       </div>
     </section>
 
     <!-- ============ PRESTATIONS ============ -->
     <section class="services" id="prestations">
       <div class="section-head">
-        <p class="eyebrow">Prestations</p>
-        <h2>Une ambiance <em>sur mesure</em>, du premier regard à la dernière danse.</h2>
+        <p class="eyebrow" data-i18n="services.eyebrow">Prestations</p>
+        <h2 data-i18n="services.title">Une ambiance <em>sur mesure</em>, du premier regard à la dernière danse.</h2>
       </div>
 
       <div class="service-list">
         <article class="service is-open">
           <button class="service__head" aria-expanded="true">
             <span class="service__num">01</span>
-            <h3>Mariages haut de gamme</h3>
+            <h3 data-i18n="s1.title">Mariages haut de gamme</h3>
             <span class="service__icon" aria-hidden="true">+</span>
           </button>
           <div class="service__body">
@@ -104,12 +114,12 @@
               <img src="images/service-mariage.jpg" alt="Saxophone à contre-jour sous une lumière bleue" width="683" height="1024" loading="lazy" onerror="this.remove()" />
             </figure>
             <div class="service__text">
-              <p>Une présence élégante qui accompagne chaque temps fort de votre journée, avec un répertoire choisi ensemble.</p>
+              <p data-i18n="s1.text">Une présence élégante qui accompagne chaque temps fort de votre journée, avec un répertoire choisi ensemble.</p>
               <ul>
-                <li>Cérémonie : entrée, échange des vœux, sortie</li>
-                <li>Cocktail & vin d'honneur</li>
-                <li>Entrée des mariés & ouverture de bal</li>
-                <li>Soirée dansante, en solo ou avec DJ</li>
+                <li data-i18n="s1.l1">Cérémonie : entrée, échange des vœux, sortie</li>
+                <li data-i18n="s1.l2">Cocktail & vin d'honneur</li>
+                <li data-i18n="s1.l3">Entrée des mariés & ouverture de bal</li>
+                <li data-i18n="s1.l4">Soirée dansante, en solo ou avec DJ</li>
               </ul>
             </div>
           </div>
@@ -126,11 +136,11 @@
               <img src="images/service-dj-sax.jpg" alt="Cyril Morin joue du saxophone au milieu d'une foule qui lève les bras" width="1800" height="1200" loading="lazy" onerror="this.remove()" />
             </figure>
             <div class="service__text">
-              <p>Le DJ pose le groove, le saxophone joue en live par-dessus. House, pop et classiques revisités : de quoi faire décoller la piste.</p>
+              <p data-i18n="s2.text">Le DJ pose le groove, le saxophone joue en live par-dessus. House, pop et classiques revisités : de quoi faire décoller la piste.</p>
               <ul>
-                <li>Saxophone live sur les sets house et pop</li>
-                <li>Au plus près des invités, sur la piste</li>
-                <li>Mariages, clubs, plages, soirées privées</li>
+                <li data-i18n="s2.l1">Saxophone live sur les sets house et pop</li>
+                <li data-i18n="s2.l2">Au plus près des invités, sur la piste</li>
+                <li data-i18n="s2.l3">Mariages, clubs, plages, soirées privées</li>
               </ul>
             </div>
           </div>
@@ -139,7 +149,7 @@
         <article class="service">
           <button class="service__head" aria-expanded="false">
             <span class="service__num">03</span>
-            <h3>Soirées privées & entreprises</h3>
+            <h3 data-i18n="s3.title">Soirées privées & entreprises</h3>
             <span class="service__icon" aria-hidden="true">+</span>
           </button>
           <div class="service__body">
@@ -147,11 +157,11 @@
               <img src="images/service-prive.jpg" alt="Cyril Morin au saxophone devant un écran géant lors d'un événement de marque" width="1024" height="683" loading="lazy" onerror="this.remove()" />
             </figure>
             <div class="service__text">
-              <p>Hôtels, marques, écoles, expositions : une signature musicale élégante qui marque les esprits.</p>
+              <p data-i18n="s3.text">Hôtels, marques, écoles, expositions : une signature musicale élégante qui marque les esprits.</p>
               <ul>
-                <li>Ambiance lounge pour cocktails et dîners</li>
-                <li>Événements de marque et soirées d'entreprise</li>
-                <li>Vernissages et expositions</li>
+                <li data-i18n="s3.l1">Ambiance lounge pour cocktails et dîners</li>
+                <li data-i18n="s3.l2">Événements de marque et soirées d'entreprise</li>
+                <li data-i18n="s3.l3">Vernissages et expositions</li>
               </ul>
             </div>
           </div>
@@ -162,8 +172,8 @@
     <!-- ============ RÉFÉRENCES / PARTENAIRES (press kit) ============ -->
     <section class="refs" id="references">
       <div class="section-head section-head--light">
-        <p class="eyebrow">Références</p>
-        <h2>Ils m'ont fait <em>confiance</em>.</h2>
+        <p class="eyebrow" data-i18n="refs.eyebrow">Références</p>
+        <h2 data-i18n="refs.title">Ils m'ont fait <em>confiance</em>.</h2>
       </div>
 
       <div class="refs__grid">
@@ -183,126 +193,215 @@
           </ul>
         </div>
         <div class="refs__group reveal">
-          <h3>Cassis & Bandol</h3>
+          <h3 data-i18n="refs.coast">Cassis & Bandol</h3>
           <ul>
             <li>Same Same Beach <small>Cassis</small></li>
             <li>Hôtel Plein Large <small>Bandol</small></li>
           </ul>
         </div>
         <div class="refs__group reveal">
-          <h3>Châteaux</h3>
+          <h3 data-i18n="refs.castles">Châteaux</h3>
           <ul>
-            <li>Château de Belleville <small>Exposition d'art</small></li>
+            <li>Château de Belleville <small data-i18n="refs.art">Exposition d'art</small></li>
             <li>Château de Ferrière</li>
           </ul>
         </div>
         <div class="refs__group reveal">
-          <h3>Marques & entreprises</h3>
+          <h3 data-i18n="refs.brands">Marques & entreprises</h3>
           <ul>
             <li>Peugeot</li>
             <li>ECM Technologie</li>
           </ul>
         </div>
       </div>
-      <p class="refs__more">…et bien d'autres.</p>
+      <p class="refs__more" data-i18n="refs.more">…et bien d'autres.</p>
     </section>
 
     <!-- ============ GALERIE ============ -->
     <section class="gallery" id="galerie">
-      <div class="section-head">
-        <p class="eyebrow">Galerie</p>
-        <h2>Sur <em>scène</em>.</h2>
+      <div class="section-head gallery__head">
+        <div>
+          <p class="eyebrow" data-i18n="gallery.eyebrow">Galerie</p>
+          <h2 data-i18n="gallery.title">Sur <em>scène</em>.</h2>
+        </div>
+        <a href="https://www.youtube.com/@cyrilmorinsax" class="btn btn--ghost" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <span data-i18n="gallery.youtube">Mes vidéos sur YouTube</span>
+        </a>
       </div>
 
-      <div class="bento" id="bento">
-        <figure class="media bento__item bento__item--a" data-label="images/galerie-1.jpg"><img src="images/galerie-1.jpg" alt="Gros plan de Cyril Morin jouant du saxophone sous une lumière bleue" width="683" height="1024" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="media bento__item bento__item--b" data-label="images/galerie-2.jpg"><img src="images/galerie-2.jpg" alt="Cyril Morin au saxophone face à une foule en festival" width="1800" height="1200" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="media bento__item bento__item--c" data-label="images/galerie-3.jpg"><img src="images/galerie-3.jpg" alt="Cyril Morin debout sur scène avec son saxophone alto" width="683" height="1024" loading="lazy" onerror="this.remove()" /></figure>
-        <figure class="media bento__item bento__item--d" data-label="images/galerie-4.jpg"><img src="images/galerie-4.jpg" alt="Prestation saxophone devant un public et un écran géant, à côté d'une voiture de rallye" width="1024" height="683" loading="lazy" onerror="this.remove()" /></figure>
+      <div class="masonry" id="bento">
+        <figure class="media masonry__item reveal"><img src="images/galerie-5.jpg" alt="Cyril Morin en marinière, saxophone alto doré, en concert" width="724" height="1086" loading="lazy" onerror="this.remove()" /></figure>
+        <figure class="media masonry__item reveal"><img src="images/galerie-2.jpg" alt="Cyril Morin au saxophone face à une foule en festival" width="1800" height="1200" loading="lazy" onerror="this.remove()" /></figure>
+        <figure class="media masonry__item reveal"><img src="images/galerie-1.jpg" alt="Gros plan de Cyril Morin jouant du saxophone sous une lumière bleue" width="683" height="1024" loading="lazy" onerror="this.remove()" /></figure>
+        <figure class="media masonry__item reveal"><img src="images/galerie-6.jpg" alt="Cyril Morin au saxophone sous une lumière rose, dans un entrepôt" width="1066" height="1600" loading="lazy" onerror="this.remove()" /></figure>
+        <figure class="media masonry__item reveal"><img src="images/galerie-4.jpg" alt="Prestation saxophone devant un public et un écran géant" width="1024" height="683" loading="lazy" onerror="this.remove()" /></figure>
+        <figure class="media masonry__item reveal"><img src="images/galerie-3.jpg" alt="Cyril Morin debout sur scène avec son saxophone alto" width="683" height="1024" loading="lazy" onerror="this.remove()" /></figure>
       </div>
     </section>
 
     <!-- ============ DÉROULÉ ============ -->
     <section class="process">
       <div class="section-head section-head--light">
-        <p class="eyebrow">Comment ça se passe</p>
-        <h2>Simple, du <em>premier message</em> au jour J.</h2>
+        <p class="eyebrow" data-i18n="process.eyebrow">Comment ça se passe</p>
+        <h2 data-i18n="process.title">Simple, du <em>premier message</em> au jour J.</h2>
       </div>
       <ol class="steps">
-        <li class="reveal"><span>01</span><h3>Votre demande</h3><p>Vous remplissez le formulaire : date, lieu, type d'événement.</p></li>
-        <li class="reveal"><span>02</span><h3>Échange & devis</h3><p>On en parle ensemble et je vous envoie une proposition adaptée.</p></li>
-        <li class="reveal"><span>03</span><h3>Votre répertoire</h3><p>On choisit les morceaux et le déroulé des moments clés.</p></li>
-        <li class="reveal"><span>04</span><h3>Le jour J</h3><p>Je m'occupe de l'ambiance, vous profitez de votre événement.</p></li>
+        <li class="reveal"><span>01</span><h3 data-i18n="p1.t">Votre demande</h3><p data-i18n="p1.d">Vous remplissez le formulaire : date, lieu, ambiance, durée.</p></li>
+        <li class="reveal"><span>02</span><h3 data-i18n="p2.t">Échange & devis</h3><p data-i18n="p2.d">On en parle ensemble et je vous envoie une proposition adaptée.</p></li>
+        <li class="reveal"><span>03</span><h3 data-i18n="p3.t">Votre répertoire</h3><p data-i18n="p3.d">On choisit les morceaux et le déroulé des moments clés.</p></li>
+        <li class="reveal"><span>04</span><h3 data-i18n="p4.t">Le jour J</h3><p data-i18n="p4.d">Je m'occupe de l'ambiance, vous profitez de votre événement.</p></li>
       </ol>
     </section>
 
-    <!-- ============ CONTACT ============ -->
+    <!-- ============ CONTACT / DEVIS ============ -->
     <section class="contact" id="contact">
       <div class="contact__intro">
-        <p class="eyebrow">Contact</p>
-        <h2>Parlons de votre <em>événement</em>.</h2>
-        <p>Indiquez-moi quelques détails et je reviens vers vous rapidement avec une proposition adaptée.</p>
+        <p class="eyebrow" data-i18n="contact.eyebrow">Demande de devis</p>
+        <h2 data-i18n="contact.title">Parlons de votre <em>événement</em>.</h2>
+        <p data-i18n="contact.text">Plus vous m'en dites sur l'ambiance et le déroulé, plus ma proposition sera juste. Je vous réponds personnellement.</p>
         <ul class="contact__direct">
           <li><span>Email</span><a href="mailto:cyril.morin.sax@gmail.com">cyril.morin.sax@gmail.com</a></li>
-          <li><span>Téléphone</span><a href="tel:+33761236263">07 61 23 62 63</a></li>
+          <li><span data-i18n="contact.phone">Téléphone</span><a href="tel:+33761236263">07 61 23 62 63</a></li>
           <li><span>Instagram</span><a href="https://www.instagram.com/cyrilmorin.sax/" target="_blank" rel="noopener">@cyrilmorin.sax</a></li>
           <li><span>TikTok</span><a href="https://www.tiktok.com/@cyrilmorin.sax" target="_blank" rel="noopener">@cyrilmorin.sax</a></li>
-          <li><span>Press kit</span><a href="assets/press-kit-cyril-morin-2026.pdf" download>Télécharger (PDF)</a></li>
+          <li><span>YouTube</span><a href="https://www.youtube.com/@cyrilmorinsax" target="_blank" rel="noopener">Cyril Morin Sax</a></li>
+          <li><span>Press kit</span><a href="assets/press-kit-cyril-morin-2026.pdf" download data-i18n="contact.pdf">Télécharger (PDF)</a></li>
         </ul>
       </div>
 
-      <form class="form" id="contactForm" novalidate>
-        <!-- Champs techniques Web3Forms -->
-        <input type="hidden" name="subject" value="Nouvelle demande de prestation — site Cyril Morin Sax" />
-        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+      <div class="form-wrap">
+        <form class="form" id="contactForm" novalidate>
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-        <div class="form__row">
-          <label>Nom & prénom *<input type="text" name="nom" required autocomplete="name" /></label>
-          <label>Email *<input type="email" name="email" required autocomplete="email" /></label>
+          <!-- 1. Vous -->
+          <fieldset class="form__group">
+            <legend><span>1</span> <b data-i18n="f.g1">Vous</b></legend>
+            <div class="form__row">
+              <label><span data-i18n="f.name">Nom & prénom *</span><input type="text" name="nom" required autocomplete="name" /></label>
+              <label><span data-i18n="f.email">Email *</span><input type="email" name="email" required autocomplete="email" /></label>
+            </div>
+            <label><span data-i18n="f.phone">Téléphone</span><input type="tel" name="telephone" autocomplete="tel" /></label>
+          </fieldset>
+
+          <!-- 2. L'événement -->
+          <fieldset class="form__group">
+            <legend><span>2</span> <b data-i18n="f.g2">Votre événement</b></legend>
+            <div class="form__row">
+              <label><span data-i18n="f.type">Type d'événement *</span>
+                <select name="type" required>
+                  <option value="" data-i18n="f.choose">Choisir…</option>
+                  <option value="Mariage" data-i18n="f.t1">Mariage</option>
+                  <option value="Soirée privée / anniversaire" data-i18n="f.t2">Soirée privée / anniversaire</option>
+                  <option value="Événement d'entreprise" data-i18n="f.t3">Événement d'entreprise</option>
+                  <option value="Club / bar / plage" data-i18n="f.t4">Club / bar / plage</option>
+                  <option value="Autre" data-i18n="f.t5">Autre</option>
+                </select>
+              </label>
+              <label><span data-i18n="f.date">Date *</span><input type="date" name="date" required /></label>
+            </div>
+            <div class="form__row">
+              <label><span data-i18n="f.place">Lieu (ville / domaine) *</span><input type="text" name="lieu" required /></label>
+              <label><span data-i18n="f.start">Heure de début</span><input type="time" name="heure" /></label>
+            </div>
+            <div class="form__row">
+              <label><span data-i18n="f.guests">Nombre d'invités</span><input type="number" name="invites" min="1" inputmode="numeric" /></label>
+              <label><span data-i18n="f.setting">Cadre</span>
+                <select name="cadre">
+                  <option value="" data-i18n="f.choose">Choisir…</option>
+                  <option value="Intérieur" data-i18n="f.in">Intérieur</option>
+                  <option value="Extérieur" data-i18n="f.out">Extérieur</option>
+                  <option value="Les deux" data-i18n="f.both">Les deux</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 3. La prestation -->
+          <fieldset class="form__group">
+            <legend><span>3</span> <b data-i18n="f.g3">La prestation</b></legend>
+
+            <div class="form__field">
+              <p class="form__label" data-i18n="f.formula">Formule souhaitée</p>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="formule" value="Saxophone seul" checked /><span data-i18n="f.f1">Saxophone seul</span></label>
+                <label class="chip"><input type="radio" name="formule" value="DJ + Saxophone" /><span>DJ + Saxophone</span></label>
+                <label class="chip"><input type="radio" name="formule" value="À définir" /><span data-i18n="f.f3">À définir</span></label>
+              </div>
+            </div>
+
+            <div class="form__field">
+              <p class="form__label" data-i18n="f.moments">Moments à animer</p>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="moments" value="Cérémonie" /><span data-i18n="f.m1">Cérémonie</span></label>
+                <label class="chip"><input type="checkbox" name="moments" value="Cocktail / vin d'honneur" /><span data-i18n="f.m2">Cocktail / vin d'honneur</span></label>
+                <label class="chip"><input type="checkbox" name="moments" value="Dîner" /><span data-i18n="f.m3">Dîner</span></label>
+                <label class="chip"><input type="checkbox" name="moments" value="Entrée / ouverture de bal" /><span data-i18n="f.m4">Entrée / ouverture de bal</span></label>
+                <label class="chip"><input type="checkbox" name="moments" value="Soirée dansante" /><span data-i18n="f.m5">Soirée dansante</span></label>
+              </div>
+            </div>
+
+            <div class="form__field">
+              <p class="form__label" data-i18n="f.mood">Ambiance souhaitée</p>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="ambiance" value="Lounge & jazz" /><span>Lounge & jazz</span></label>
+                <label class="chip"><input type="checkbox" name="ambiance" value="Élégant & romantique" /><span data-i18n="f.a2">Élégant & romantique</span></label>
+                <label class="chip"><input type="checkbox" name="ambiance" value="Pop & variété" /><span data-i18n="f.a3">Pop & variété</span></label>
+                <label class="chip"><input type="checkbox" name="ambiance" value="House & électro" /><span data-i18n="f.a4">House & électro</span></label>
+                <label class="chip"><input type="checkbox" name="ambiance" value="Festif / dancefloor" /><span data-i18n="f.a5">Festif / dancefloor</span></label>
+              </div>
+            </div>
+
+            <label><span data-i18n="f.duration">Durée de prestation souhaitée *</span>
+              <select name="duree" required>
+                <option value="" data-i18n="f.choose">Choisir…</option>
+                <option value="Moins d'1 h" data-i18n="f.d1">Moins d'1 h</option>
+                <option value="1 à 2 h" data-i18n="f.d2">1 à 2 h</option>
+                <option value="2 à 3 h" data-i18n="f.d3">2 à 3 h</option>
+                <option value="3 à 4 h" data-i18n="f.d4">3 à 4 h</option>
+                <option value="Plus de 4 h" data-i18n="f.d5">Plus de 4 h</option>
+                <option value="À définir ensemble" data-i18n="f.d6">À définir ensemble</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <!-- 4. Détails -->
+          <fieldset class="form__group">
+            <legend><span>4</span> <b data-i18n="f.g4">Les détails</b></legend>
+            <label><span data-i18n="f.details">Décrivez votre événement *</span>
+              <textarea name="details" rows="5" required data-i18n-ph="f.details.ph" placeholder="Déroulé de la journée, morceaux qui vous tiennent à cœur, artistes que vous aimez, contraintes du lieu…"></textarea>
+            </label>
+            <label><span data-i18n="f.budget">Budget envisagé (facultatif)</span><input type="text" name="budget" data-i18n-ph="f.budget.ph" placeholder="ex. 800 €" /></label>
+          </fieldset>
+
+          <button type="submit" class="btn btn--full" id="submitBtn" data-i18n="f.submit">Envoyer ma demande de devis</button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="form__note" data-i18n="f.note">* Champs obligatoires. Vos informations servent uniquement à vous répondre.</p>
+        </form>
+
+        <div class="form-success" id="formSuccess" hidden tabindex="-1">
+          <p class="form-success__icon" aria-hidden="true">✓</p>
+          <h3 data-i18n="ok.title">Demande envoyée !</h3>
+          <p data-i18n="ok.text">Merci, j'ai bien reçu votre demande de devis. Je vous réponds personnellement très vite, à l'adresse email indiquée.</p>
+          <button type="button" class="btn btn--ghost" id="newRequest" data-i18n="ok.again">Faire une autre demande</button>
         </div>
-        <div class="form__row">
-          <label>Téléphone<input type="tel" name="telephone" autocomplete="tel" /></label>
-          <label>Date de l'événement *<input type="date" name="date" required /></label>
-        </div>
-        <div class="form__row">
-          <label>Type d'événement *
-            <select name="type_evenement" required>
-              <option value="">Choisir…</option>
-              <option>Mariage</option>
-              <option>Soirée privée / anniversaire</option>
-              <option>Événement d'entreprise</option>
-              <option>Club / bar / plage</option>
-              <option>Autre</option>
-            </select>
-          </label>
-          <label>Lieu (ville / domaine)<input type="text" name="lieu" /></label>
-        </div>
-
-        <fieldset class="form__choices">
-          <legend>Formule souhaitée</legend>
-          <label class="chip"><input type="radio" name="formule" value="Saxophone seul" checked /><span>Saxophone seul</span></label>
-          <label class="chip"><input type="radio" name="formule" value="DJ + Saxophone" /><span>DJ + Saxophone</span></label>
-          <label class="chip"><input type="radio" name="formule" value="Je ne sais pas encore" /><span>À définir</span></label>
-        </fieldset>
-
-        <label>Nombre d'invités<input type="number" name="invites" min="1" inputmode="numeric" /></label>
-        <label>Votre message *<textarea name="message" rows="5" required placeholder="Moments à animer, ambiance souhaitée, horaires…"></textarea></label>
-
-        <button type="submit" class="btn btn--full" id="submitBtn">Envoyer ma demande</button>
-        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
-      </form>
+      </div>
     </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <p class="footer__big">CYRIL MORIN<span>.SAX</span></p>
+    <div class="footer__brand">
+      <img src="images/logo.png" alt="Logo Cyril Morin Sax" width="96" height="96" loading="lazy" />
+      <p class="footer__big">CYRIL MORIN<span>.SAX</span></p>
+    </div>
     <div class="footer__row">
-      <p>© <span id="year"></span> Cyril Morin · Saxophoniste live · Photos : Make Media — Charlie Hubert, Mars'Eyes</p>
+      <p>© <span id="year"></span> Cyril Morin · <span data-i18n="footer.credit">Photos : Make Media — Charlie Hubert, Mars'Eyes</span></p>
       <nav>
         <a href="https://www.instagram.com/cyrilmorin.sax/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.tiktok.com/@cyrilmorin.sax" target="_blank" rel="noopener">TikTok</a>
-        <a href="#contact">Contact</a>
+        <a href="https://www.youtube.com/@cyrilmorinsax" target="_blank" rel="noopener">YouTube</a>
+        <a href="#contact" data-i18n="footer.contact">Contact</a>
       </nav>
     </div>
   </footer>
@@ -313,6 +412,7 @@
     <img alt="" />
   </div>
 
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
