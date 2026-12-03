@@ -41,6 +41,7 @@ const EN = {
   "s1.l3": "Couple's entrance & first dance",
   "s1.l4": "Dance party, solo or with a DJ",
   "s1.l5": "Saxophone & cello duo option",
+  "s1.more": "All about wedding saxophone (FR) <i>→</i>",
   "s2.text": "The DJ lays down the groove, the saxophone plays live on top. From beach club and festival vibes to late nights in the club: the dance floor takes off.",
   "s2.l1": "Live saxophone over house and pop sets",
   "s2.l2": "Right among the guests, on the dance floor",

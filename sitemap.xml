@@ -11,4 +11,14 @@
     <image:image><image:loc>https://cyrilmorinsax.com/images/service-mariage.jpg</image:loc></image:image>
     <image:image><image:loc>https://cyrilmorinsax.com/images/service-dj-sax.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://cyrilmorinsax.com/saxophoniste-mariage</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://cyrilmorinsax.com/images/galerie-7.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cyrilmorinsax.com/saxophoniste-paris</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://cyrilmorinsax.com/images/galerie-2.jpg</image:loc></image:image>
+  </url>
 </urlset>
