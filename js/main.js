@@ -193,3 +193,81 @@ document.getElementById("newRequest").addEventListener("click", () => {
 
 /* ---------- Divers ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- Saxophone qui descend au fil du défilement ----------
+   Une pose par section (x, y en fraction de l'écran, rotation, taille, opacité).
+   Le saxophone glisse d'une pose à l'autre selon le scroll, puis se pose à côté du formulaire. */
+(() => {
+  const sax = document.getElementById("sax");
+  const dock = document.getElementById("saxDock");
+  const bar = document.querySelector(".progress i");
+  if (!sax || !dock) return;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const poses = [
+    { sel: ".hero",     x: 0.5,  y: 0.53, r: -6,  s: 0.9,  o: 1,    first: true },
+    { sel: ".about",    x: 0.5,  y: 0.5,  r: 10,  s: 0.8,  o: 0.14 },
+    { sel: ".services", x: 0.93, y: 0.5,  r: -12, s: 0.85, o: 0.2 },
+    { sel: ".gallery",  x: 0.07, y: 0.5,  r: 12,  s: 0.85, o: 0.2 },
+  ].map((p) => ({ ...p, el: document.querySelector(p.sel) })).filter((p) => p.el);
+
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => t * t * (3 - 2 * t);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const t0 = performance.now();
+  let ticking = false;
+
+  function frame() {
+    ticking = false;
+    const vw = window.innerWidth, vh = window.innerHeight, sy = window.scrollY;
+    const small = vw < 720;
+    const k = small ? 0.5 : 1; // plus petit sur mobile
+
+    // Positions de défilement où chaque pose est atteinte
+    const stops = poses.map((p, i) => {
+      const r = p.el.getBoundingClientRect();
+      return { ...p, at: p.first ? 0 : r.top + sy + r.height / 2 - vh / 2 };
+    });
+    if (small) stops[0] = { ...stops[0], y: 0.33 }; // sur mobile, il reste au-dessus du nom
+    const dr = dock.getBoundingClientRect();
+    const dockAt = dr.top + sy + dr.height / 2 - vh / 2;
+    const dockPose = { x: (dr.left + dr.width / 2) / vw, y: (dr.top + dr.height / 2) / vh, r: 0, s: dr.height / vh * 1.02, o: 1 };
+
+    let pose;
+    if (reduced) {
+      pose = { ...stops[0], o: clamp(1 - sy / (vh * 0.6)) };
+    } else if (sy >= dockAt) {
+      pose = dockPose;
+    } else {
+      // Dernière pose de section avant le dock
+      let i = 0;
+      while (i < stops.length - 1 && sy >= stops[i + 1].at) i++;
+      const a = stops[i];
+      const b = i < stops.length - 1 ? stops[i + 1] : { ...dockPose, at: dockAt };
+      const next = i < stops.length - 1 && stops[i + 1].at < dockAt ? stops[i + 1] : { ...dockPose, at: dockAt };
+      const t = ease(clamp((sy - a.at) / Math.max(1, next.at - a.at)));
+      pose = { x: lerp(a.x, next.x, t), y: lerp(a.y, next.y, t), r: lerp(a.r, next.r, t), s: lerp(a.s, next.s, t), o: lerp(a.o, next.o, t) };
+    }
+
+    // Arrivée du saxophone au chargement : il descend du haut de l'écran
+    const intro = reduced ? 1 : clamp((performance.now() - t0) / 1500);
+    const drop = (1 - ease(intro)) * vh * 0.5;
+    const sizeK = pose === dockPose ? 1 : k;
+
+    sax.style.opacity = String(clamp(pose.o * clamp(intro * 2)));
+    sax.style.transform =
+      `translate3d(${pose.x * vw}px, ${pose.y * vh - drop}px, 0) translate(-50%, -50%) rotate(${pose.r}deg) scale(${pose.s * sizeK})`;
+
+    if (bar) bar.style.transform = `scaleY(${clamp(sy / Math.max(1, document.documentElement.scrollHeight - vh))})`;
+    document.querySelectorAll(".hero__tag").forEach((t) => (t.style.opacity = String(clamp(1 - sy / (vh * 0.35)) * clamp((intro - 0.6) * 2.5))));
+
+    if (intro < 1) request();
+  }
+  function request() {
+    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+  }
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
+  window.addEventListener("load", request);
+  request();
+})();

@@ -16,6 +16,9 @@ const EN = {
   "hero.subtitle": "<em>Live saxophone</em> · House · Pop · Jazz",
   "hero.cta": "Book a date",
   "hero.scroll": "Discover ↓",
+  "hero.t1": "Ceremony",
+  "hero.t2": "Cocktail hour",
+  "hero.t3": "Dance party",
 
   "stats.1a": "10+ years",
   "stats.1b": "of conservatory training",
@@ -79,7 +82,6 @@ const EN = {
   "contact.eyebrow": "Request a quote",
   "contact.title": "Let's talk about your <em>event</em>.",
   "contact.text": "The more you tell me about the atmosphere and the schedule, the more accurate my proposal will be. I reply personally.",
-  "contact.phone": "Phone",
   "contact.pdf": "Download (PDF)",
 
   "f.g1": "You",
