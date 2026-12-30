@@ -717,11 +717,11 @@ section { position: relative; }
 .bg.is-on { opacity: 1; }
 
 /* Bandeau de logos */
-.logos { overflow: hidden; margin: 0 0 64px; padding: 24px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line-dark); display: flex; }
+.logos { overflow: hidden; margin: 0; padding: 32px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line-dark); display: flex; }
 .logos__track { flex: none; display: flex; align-items: center; gap: 72px; padding-right: 72px; margin: 0; list-style: none; animation: logos 48s linear infinite; }
 .logos:hover .logos__track { animation-play-state: paused; }
 .logos__track li { display: flex; align-items: center; height: 48px; }
-.logos__track img { height: 40px; width: auto; max-width: 160px; object-fit: contain; filter: grayscale(1) brightness(0); opacity: .72; transition: opacity .3s; }
+.logos__track img { height: 44px; width: auto; max-width: 160px; object-fit: contain; filter: grayscale(1) brightness(0); opacity: .72; transition: opacity .3s; }
 .logos__track li:hover img { opacity: 1; }
 .logos__track span { font-family: var(--f-display); text-transform: uppercase; font-size: 22px; white-space: nowrap; color: var(--ink); opacity: .72; }
 @keyframes logos { to { transform: translateX(-100%); } }
