@@ -206,9 +206,9 @@ document.getElementById("year").textContent = new Date().getFullYear();
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const poses = [
     { sel: ".hero",     x: 0.5,  y: 0.53, r: -6,  s: 0.9,  o: 1,    first: true },
-    { sel: ".about",    x: 0.5,  y: 0.5,  r: 10,  s: 0.8,  o: 0.14 },
-    { sel: ".services", x: 0.93, y: 0.5,  r: -12, s: 0.85, o: 0.2 },
-    { sel: ".gallery",  x: 0.07, y: 0.5,  r: 12,  s: 0.85, o: 0.2 },
+    { sel: ".about",    x: 0.5,  y: 0.6,  r: 10,  s: 0.8,  o: 0 },
+    { sel: ".services", x: 0.93, y: 0.5,  r: -12, s: 0.85, o: 0 },
+    { sel: ".gallery",  x: 0.07, y: 0.5,  r: 12,  s: 0.85, o: 0 },
   ].map((p) => ({ ...p, el: document.querySelector(p.sel) })).filter((p) => p.el);
 
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -249,6 +249,12 @@ document.getElementById("year").textContent = new Date().getFullYear();
       pose = { x: lerp(a.x, next.x, t), y: lerp(a.y, next.y, t), r: lerp(a.r, next.r, t), s: lerp(a.s, next.s, t), o: lerp(a.o, next.o, t) };
     }
 
+    // Le saxophone s'efface pendant que la photo d'accueil apparaît (tout se joue dans les premiers écrans)
+    const fade = clamp(sy / (vh * 0.7));
+    if (!reduced && sy < stops[1].at) pose.o = 1 - ease(fade);
+    const hero = document.querySelector(".hero");
+    if (hero) hero.style.setProperty("--reveal", String(reduced ? 0 : ease(clamp((sy - vh * 0.05) / (vh * 0.65)))));
+
     // Arrivée du saxophone au chargement : il descend du haut de l'écran
     const intro = reduced ? 1 : clamp((performance.now() - t0) / 1500);
     const drop = (1 - ease(intro)) * vh * 0.5;
@@ -270,4 +276,25 @@ document.getElementById("year").textContent = new Date().getFullYear();
   window.addEventListener("resize", request);
   window.addEventListener("load", request);
   request();
+})();
+
+/* ---------- Logos des marques ----------
+   Dépose le logo dans images/logos/ (nom-du-fichier.svg ou .png, voir index.html).
+   Sans fichier, le nom de la marque s'affiche en texte. */
+(() => {
+  const track = document.querySelector(".logos__track");
+  if (!track) return;
+  track.querySelectorAll("img").forEach((img) => {
+    img.addEventListener("error", () => {
+      if (img.src.endsWith(".svg")) { img.src = img.src.replace(/\.svg$/, ".png"); return; }
+      const t = document.createElement("span");
+      t.textContent = img.alt;
+      img.replaceWith(t);
+    });
+  });
+  // Deuxième exemplaire pour que le défilement boucle sans coupure
+  const clone = track.cloneNode(true);
+  clone.setAttribute("aria-hidden", "true");
+  clone.querySelectorAll("img").forEach((i) => (i.alt = ""));
+  track.parentElement.append(clone);
 })();

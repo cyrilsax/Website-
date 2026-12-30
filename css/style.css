@@ -141,11 +141,15 @@ em { font-style: normal; color: var(--gold); }
   overflow: hidden;
   isolation: isolate;
 }
-/* Halo doré derrière le saxophone */
-.hero::before {
-  content: ""; position: absolute; z-index: -1; inset: 0;
-  background: radial-gradient(38% 55% at 50% 52%, rgba(212,168,90,.22), transparent 70%), var(--bg);
+/* La photo prend le relais du saxophone : son opacité suit le défilement (voir main.js) */
+.hero__photo {
+  position: absolute; z-index: -1; inset: 0 12% 0 12%; margin: 0;
+  opacity: var(--reveal, 0);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28%, #000 72%, transparent 100%), linear-gradient(0deg, transparent 0, #000 35%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  mask-image: linear-gradient(90deg, transparent 0, #000 28%, #000 72%, transparent 100%), linear-gradient(0deg, transparent 0, #000 35%);
 }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 30%; }
 .hero__content { width: 100%; }
 .hero__intro {
   max-width: 280px; margin: 0 0 0 auto;
@@ -735,4 +739,24 @@ section { position: relative; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sax { transition: none; }
+}
+
+
+/* Fond animé (halo + grain), derrière tout le site */
+.bg { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s; }
+.bg.is-on { opacity: 1; }
+
+/* Bandeau de logos */
+.logos { overflow: hidden; margin: 0 0 64px; padding: 24px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line-dark); display: flex; }
+.logos__track { flex: none; display: flex; align-items: center; gap: 72px; padding-right: 72px; margin: 0; list-style: none; animation: logos 48s linear infinite; }
+.logos:hover .logos__track { animation-play-state: paused; }
+.logos__track li { display: flex; align-items: center; height: 48px; }
+.logos__track img { height: 40px; width: auto; max-width: 160px; object-fit: contain; filter: grayscale(1) brightness(0); opacity: .72; transition: opacity .3s; }
+.logos__track li:hover img { opacity: 1; }
+.logos__track span { font-family: var(--f-display); text-transform: uppercase; font-size: 22px; white-space: nowrap; color: var(--ink); opacity: .72; }
+@keyframes logos { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .logos { flex-wrap: wrap; justify-content: center; }
+  .logos__track { animation: none; flex-wrap: wrap; justify-content: center; gap: 32px 48px; padding: 0 var(--pad); }
+  .logos > [aria-hidden] { display: none; }
 }

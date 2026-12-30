@@ -156,6 +156,8 @@
 <body>
 
   <!-- ============ NAVIGATION ============ -->
+  <canvas id="bg" class="bg" aria-hidden="true"></canvas>
+
   <!-- Cadre, jauge de progression et saxophone qui descend au fil du défilement -->
   <div class="frame" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><i></i></div>
@@ -185,6 +187,9 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero">
+      <figure class="hero__photo" aria-hidden="true">
+        <img src="images/hero.jpg" alt="" width="1600" height="1600" />
+      </figure>
 
       <div class="hero__content">
         <p class="hero__intro reveal">
@@ -325,6 +330,24 @@
       <div class="section-head section-head--light">
         <p class="eyebrow" data-i18n="refs.eyebrow">Références</p>
         <h2 data-i18n="refs.title">Ils m'ont fait <em>confiance</em>.</h2>
+      </div>
+
+      <div class="logos" aria-label="Marques et lieux partenaires">
+        <ul class="logos__track">
+          <li><img src="images/logos/shangri-la.svg" alt="Shangri-La Paris" height="40" loading="lazy" /></li>
+          <li><img src="images/logos/rue-du-gout-perdu.svg" alt="Rue du Goût Perdu" height="40" loading="lazy" /></li>
+          <li><img src="images/logos/bombonne.svg" alt="Bombonne" height="40" loading="lazy" /></li>
+          <li><img src="images/logos/pablo.svg" alt="Pablo" height="40" loading="lazy" /></li>
+          <li><img src="images/logos/boa-vista.svg" alt="Boa Vista" height="40" loading="lazy" /></li>
+          <li><img src="images/logos/kedge.svg" alt="KEDGE Business School" height="40" loading="lazy" /></li>
+          <li><img src="images/logos/same-same-beach.svg" alt="Same Same Beach" height="40" loading="lazy" /></li>
+          <li><img src="images/logos/hotel-plein-large.svg" alt="Hôtel Plein Large" height="40" loading="lazy" /></li>
+          <li><img src="images/logos/peugeot.svg" alt="Peugeot" height="40" loading="lazy" /></li>
+          <li><img src="images/logos/google.svg" alt="Google" height="40" loading="lazy" /></li>
+          <li><img src="images/logos/ecm-technologie.svg" alt="ECM Technologie" height="40" loading="lazy" /></li>
+          <li><img src="images/logos/frayssinet.svg" alt="Frayssinet Joaillier" height="40" loading="lazy" /></li>
+          <li><img src="images/logos/hasta-luego.svg" alt="Hasta Luego" height="40" loading="lazy" /></li>
+        </ul>
       </div>
 
       <div class="refs__grid">
@@ -585,6 +608,7 @@
   </div>
 
   <script src="js/i18n.js"></script>
+  <script src="js/bg.js" defer></script>
   <script src="js/main.js"></script>
 </body>
 </html>
