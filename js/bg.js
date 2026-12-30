@@ -1,7 +1,7 @@
 /* =========================================================
    Fond animé : halo ambré qui monte du noir, avec un grain de pellicule.
    Dessiné en WebGL (un seul shader plein écran, rendu à basse résolution).
-   Sans WebGL ou avec « réduire les animations », image fixe / dégradé CSS.
+   Le halo suit la souris. Sans WebGL ou avec « réduire les animations » : image fixe / fond noir.
    ========================================================= */
 (() => {
   const canvas = document.getElementById("bg");
@@ -12,7 +12,7 @@
   const vert = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }";
   const frag = `
     precision mediump float;
-    uniform vec2 uRes; uniform float uT; uniform float uS;
+    uniform vec2 uRes; uniform float uT; uniform vec2 uM;
 
     float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
     float noise(vec2 p){
@@ -31,13 +31,13 @@
       vec2 q = vec2(fbm(p * 1.7 + vec2(0.0, t)), fbm(p * 1.7 + vec2(5.2, 1.3) - t));
       float n = fbm(p * 1.4 + q * 1.7 + vec2(t, 0.0));
 
-      // halo principal, au bas de l'écran, qui remonte doucement quand on défile
-      vec2 c = vec2(0.10 * sin(uT * 0.18), -0.14 + uS * 0.22);
-      float d = length((p - c) * vec2(0.8, 1.3));
-      float b = pow(smoothstep(1.05, 0.0, d + (n - 0.5) * 0.7), 1.6);
+      // halo principal : il suit la souris (position lissée calculée dans bg.js)
+      vec2 c = vec2((uM.x - 0.5) * asp, uM.y);
+      float d = length((p - c) * vec2(1.25, 1.5));
+      float b = pow(smoothstep(1.0, 0.0, d + (n - 0.5) * 0.7), 1.5);
 
       // petit halo secondaire en haut à droite
-      vec2 c2 = vec2(0.42 * asp, 0.98 - uS * 0.25);
+      vec2 c2 = vec2(-0.40 * asp, 0.05 + 0.06 * sin(uT * 0.2));
       float b2 = pow(smoothstep(0.75, 0.0, length((p - c2) * vec2(1.0, 1.2)) + (n - 0.5) * 0.5), 2.2) * 0.32;
 
       float I = b + b2;
@@ -48,7 +48,7 @@
       vec3 col = mix(base, deep, smoothstep(0.0, 0.35, I));
       col = mix(col, mid, smoothstep(0.3, 0.85, I));
       col = mix(col, hot, smoothstep(0.85, 1.3, I) * 0.5);
-      col *= 0.58 * (1.0 - 0.4 * uS); // reste assez sombre pour garder le texte lisible
+      col *= 0.62; // reste assez sombre pour garder le texte lisible
 
       // grain de pellicule, renouvelé 24 fois par seconde, plus marqué dans la lumière
       float g = hash(gl_FragCoord.xy + floor(uT * 24.0) * 17.3);
@@ -74,7 +74,7 @@
   const loc = gl.getAttribLocation(prog, "p");
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const uRes = gl.getUniformLocation(prog, "uRes"), uT = gl.getUniformLocation(prog, "uT"), uS = gl.getUniformLocation(prog, "uS");
+  const uRes = gl.getUniformLocation(prog, "uRes"), uT = gl.getUniformLocation(prog, "uT"), uM = gl.getUniformLocation(prog, "uM");
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scale = () => Math.min(window.devicePixelRatio || 1, 1) * 0.75; // basse résolution : suffisant pour un halo + grain
@@ -83,11 +83,26 @@
     canvas.height = Math.max(2, Math.round(window.innerHeight * scale()));
     gl.viewport(0, 0, canvas.width, canvas.height);
   };
+  // Position du halo : suit la souris avec un léger retard ; sans souris, il flotte doucement en bas de l'écran
+  const rest = { x: 0.5, y: 0.0 };
+  const target = { ...rest }, pos = { ...rest };
+  let pointer = false;
+  window.addEventListener("pointermove", (e) => {
+    pointer = true;
+    target.x = e.clientX / window.innerWidth;
+    target.y = 1 - e.clientY / window.innerHeight;
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => { pointer = false; });
+  let prev = 0;
   const draw = (time) => {
-    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const dt = Math.min(0.1, Math.max(0, time - prev)); prev = time;
+    if (!pointer) { target.x = rest.x + 0.12 * Math.sin(time * 0.2); target.y = rest.y + 0.03 * Math.cos(time * 0.17); }
+    const k = 1 - Math.exp(-dt * 4.5); // lissage
+    pos.x += (target.x - pos.x) * k;
+    pos.y += (target.y - pos.y) * k;
     gl.uniform2f(uRes, canvas.width, canvas.height);
     gl.uniform1f(uT, time);
-    gl.uniform1f(uS, Math.min(1, window.scrollY / max));
+    gl.uniform2f(uM, pos.x, pos.y);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
@@ -95,11 +110,11 @@
   window.addEventListener("resize", () => { resize(); draw(performance.now() / 1000); });
   canvas.classList.add("is-on");
 
-  if (reduced) { draw(8); window.addEventListener("scroll", () => draw(8), { passive: true }); return; }
+  if (reduced) { draw(8); return; }
 
   let last = 0;
   const loop = (now) => {
-    if (!document.hidden && now - last > 33) { last = now; draw(now / 1000); } // ~30 images/s
+    if (!document.hidden && now - last > 22) { last = now; draw(now / 1000); } // ~45 images/s, fluide sous la souris
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);

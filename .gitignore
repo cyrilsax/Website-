@@ -6,3 +6,6 @@ sources/
 
 # Fichiers système macOS
 .DS_Store
+
+# Carte privée des prestations (données comptables : ne jamais publier)
+carte sax 2027/

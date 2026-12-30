@@ -141,13 +141,12 @@ em { font-style: normal; color: var(--gold); }
   overflow: hidden;
   isolation: isolate;
 }
-/* La photo prend le relais du saxophone : son opacité suit le défilement (voir main.js) */
+/* Photo d'accueil : fondue sur les bords pour laisser voir le fond animé */
 .hero__photo {
-  position: absolute; z-index: -1; inset: 0 12% 0 12%; margin: 0;
-  opacity: var(--reveal, 0);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28%, #000 72%, transparent 100%), linear-gradient(0deg, transparent 0, #000 35%);
+  position: absolute; z-index: -1; inset: 0 14% 0 14%; margin: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%, #000 74%, transparent 100%), linear-gradient(0deg, transparent 0, #000 34%);
   -webkit-mask-composite: source-in; mask-composite: intersect;
-  mask-image: linear-gradient(90deg, transparent 0, #000 28%, #000 72%, transparent 100%), linear-gradient(0deg, transparent 0, #000 35%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 26%, #000 74%, transparent 100%), linear-gradient(0deg, transparent 0, #000 34%);
 }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 30%; }
 .hero__content { width: 100%; }
@@ -693,7 +692,7 @@ section { position: relative; }
 
 
 /* =========================================================
-   Saxophone qui descend au fil du défilement
+   Cadre doré et jauge de progression
    ========================================================= */
 .frame {
   position: fixed; inset: 10px; z-index: 40; pointer-events: none;
@@ -705,42 +704,13 @@ section { position: relative; }
 }
 .progress i { display: block; width: 100%; height: 100%; background: var(--gold); transform: scaleY(0); transform-origin: top; }
 
-.sax {
-  position: fixed; left: 0; top: 0; z-index: 1; pointer-events: none;
-  height: 100vh; height: 100svh; width: calc(100svh * .4375);
-  transform-origin: 50% 50%; will-change: transform, opacity;
-  opacity: 0;
-}
-.sax img { width: 100%; height: 100%; filter: drop-shadow(0 40px 50px rgba(0,0,0,.65)); }
-.js main > section { position: relative; z-index: 2; }
-.js main > .hero { z-index: 0; }
-
-/* Emplacement où le saxophone vient se poser, à côté du formulaire */
-.sax-dock { height: clamp(360px, 56vh, 560px); margin-top: 40px; border-top: 1px solid var(--line); }
-
-/* Légendes autour du saxophone (accueil) */
-.hero__tags { list-style: none; margin: 0; padding: 0; }
-.hero__tag {
-  position: absolute; z-index: 3; display: flex; align-items: center; gap: 12px;
-  font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream);
-  transition: opacity .3s;
-}
-.hero__tag::before { content: ""; display: block; width: clamp(40px, 7vw, 120px); height: 1px; background: var(--gold); }
-.hero__tag--1 { left: calc(50% - 37svh); top: 18%; flex-direction: row-reverse; }
-.hero__tag--2 { left: calc(50% + 5svh); top: 46%; }
-.hero__tag--3 { left: calc(50% + 17svh); top: 62%; }
-
 @media (max-width: 960px) {
   .progress { display: none; }
-  .hero__tags { display: none; }
 }
 @media (max-width: 720px) {
   .frame { inset: 6px; }
+  .hero__photo { inset: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sax { transition: none; }
-}
-
 
 /* Fond animé (halo + grain), derrière tout le site */
 .bg { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s; }

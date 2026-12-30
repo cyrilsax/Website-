@@ -16,9 +16,6 @@ const EN = {
   "hero.subtitle": "<em>Live saxophone</em> · House · Pop · Jazz",
   "hero.cta": "Book a date",
   "hero.scroll": "Discover ↓",
-  "hero.t1": "Ceremony",
-  "hero.t2": "Cocktail hour",
-  "hero.t3": "Dance party",
 
   "stats.1a": "10+ years",
   "stats.1b": "of conservatory training",
